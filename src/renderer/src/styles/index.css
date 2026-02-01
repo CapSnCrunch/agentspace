@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Laika';
+  src: url('../assets/fonts/Laika-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --radius: 0.625rem;
+
+  /* Warm light theme */
+  --background: #faf8f5;
+  --foreground: #2d2a26;
+  --card: #ffffff;
+  --card-foreground: #2d2a26;
+  --popover: #ffffff;
+  --popover-foreground: #2d2a26;
+  --primary: #e07b4c;
+  --primary-foreground: #ffffff;
+  --secondary: #f5f0eb;
+  --secondary-foreground: #2d2a26;
+  --muted: #f5f0eb;
+  --muted-foreground: #78716c;
+  --accent: #f5f0eb;
+  --accent-foreground: #2d2a26;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #e7e0d8;
+  --input: #e7e0d8;
+  --ring: #e07b4c;
+
+  /* Sidebar */
+  --sidebar: #f5f0eb;
+  --sidebar-foreground: #2d2a26;
+  --sidebar-primary: #e07b4c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #ebe5dd;
+  --sidebar-accent-foreground: #2d2a26;
+  --sidebar-border: #e7e0d8;
+  --sidebar-ring: #e07b4c;
+
+  /* Agent colors */
+  --agent-active: #22c55e;
+  --agent-idle: #f59e0b;
+  --agent-error: #ef4444;
+}
+
+.dark {
+  --background: #1a1816;
+  --foreground: #f5f0eb;
+  --card: #242220;
+  --card-foreground: #f5f0eb;
+  --popover: #242220;
+  --popover-foreground: #f5f0eb;
+  --primary: #e07b4c;
+  --primary-foreground: #ffffff;
+  --secondary: #2d2a26;
+  --secondary-foreground: #f5f0eb;
+  --muted: #2d2a26;
+  --muted-foreground: #a8a29e;
+  --accent: #2d2a26;
+  --accent-foreground: #f5f0eb;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+  --border: #3d3a36;
+  --input: #3d3a36;
+  --ring: #e07b4c;
+
+  --sidebar: #1f1d1b;
+  --sidebar-foreground: #f5f0eb;
+  --sidebar-primary: #e07b4c;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #2d2a26;
+  --sidebar-accent-foreground: #f5f0eb;
+  --sidebar-border: #3d3a36;
+  --sidebar-ring: #e07b4c;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    transition: background-color 0.2s, color 0.2s;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--muted-foreground);
+  border-radius: 4px;
+  opacity: 0.5;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  opacity: 0.8;
+}
+
+/* Electron window drag region */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
