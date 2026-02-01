@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { useAuthStore } from './stores/authStore'
 import HomePage from './pages/HomePage'
@@ -9,7 +10,16 @@ import SettingsPage from './pages/SettingsPage'
 import AppLayout from './components/layout/AppLayout'
 
 function App(): React.ReactElement {
-  const { isAuthenticated } = useAuthStore()
+  const { isAuthenticated, checkAuth, setupAuthCallback } = useAuthStore()
+
+  useEffect(() => {
+    // Check if already authenticated on mount
+    checkAuth()
+
+    // Set up listener for OAuth callback
+    const unsubscribe = setupAuthCallback()
+    return () => unsubscribe()
+  }, [checkAuth, setupAuthCallback])
 
   return (
     <Routes>

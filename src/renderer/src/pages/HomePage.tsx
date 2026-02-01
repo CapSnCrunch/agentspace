@@ -1,9 +1,9 @@
-import { Github } from 'lucide-react'
+import { Github, Loader2 } from 'lucide-react'
 import { useAuthStore } from '../stores/authStore'
 import { useEffect, useRef } from 'react'
 
 function HomePage(): React.ReactElement {
-  const { login, isLoading } = useAuthStore()
+  const { login, isLoading, error } = useAuthStore()
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   const handleGithubLogin = async (): Promise<void> => {
@@ -197,9 +197,20 @@ function HomePage(): React.ReactElement {
                      hover:bg-foreground/90 transition-all duration-200 shadow-lg shadow-foreground/10
                      disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          <Github className="w-5 h-5" />
-          <span>{isLoading ? 'Connecting...' : 'Login with GitHub'}</span>
+          {isLoading ? (
+            <Loader2 className="w-5 h-5 animate-spin" />
+          ) : (
+            <Github className="w-5 h-5" />
+          )}
+          <span>{isLoading ? 'Waiting for GitHub...' : 'Login with GitHub'}</span>
         </button>
+
+        {/* Error message */}
+        {error && (
+          <p className="text-sm text-red-500 bg-red-50 px-4 py-2 rounded-lg">
+            {error}
+          </p>
+        )}
 
         {/* Subtle footer text */}
         <p className="text-sm text-muted-foreground/60 mt-8">
